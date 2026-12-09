@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>TRIAGEN — AI Event Planner</title>
+<style>
+:root{--bg:#0d0b18;--panel:#171326;--panel2:#211a35;--line:#34294c;--text:#f7f3ff;--muted:#b8adc9;--purple:#a78bfa;--pink:#f0abfc;--cyan:#67e8f9;--green:#6ee7b7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#3c205a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:18px 15px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 24px}.brand{font-size:20px;font-weight:850;letter-spacing:.08em}.brand span{color:var(--pink)}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--cyan)}
+.hero{padding:23px 20px;border:1px solid #49365f;border-radius:24px;background:linear-gradient(135deg,#281942dd,#171326ee);box-shadow:0 18px 55px #0005}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(30px,8vw,46px);line-height:1.06;margin:10px 0}.gradient{background:linear-gradient(90deg,#c4b5fd,#f0abfc,#67e8f9);color:transparent;background-clip:text}.hero p,.muted{color:var(--muted)}h2{font-size:18px;margin:25px 2px 12px}.card{background:#171326ed;border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#d6cbe5;margin-bottom:6px}.field input,.field select{width:100%;padding:13px 12px;border:1px solid #44365b;border-radius:12px;background:#100d1c;color:white;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--purple)}button{border:0;border-radius:13px;padding:14px 17px;background:linear-gradient(100deg,#8b5cf6,#d946ef);color:white;font-weight:800;font-size:15px;width:100%;cursor:pointer;box-shadow:0 8px 25px #9333ea35}button:disabled{opacity:.55}.smallbtn{width:auto;padding:8px 12px;font-size:12px}.agent{display:flex;gap:12px;align-items:flex-start}.orb{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:#35244d;font-size:20px}.agent h3{margin:0;font-size:15px}.agent p{margin:4px 0 0;color:var(--muted);font-size:13px}.tag{display:inline-block;margin-top:7px;font-size:10px;color:var(--green);background:#12392f;padding:3px 8px;border-radius:99px}.result{display:none}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.money{font-size:23px;font-weight:850}.bar{height:7px;background:#332944;border-radius:10px;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:10px}.item{padding:11px 0;border-bottom:1px solid #30263f}.item:last-child{border:0}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:2px}.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #30263f}.check input{accent-color:#a78bfa;margin-top:4px;width:17px;height:17px}.check.done span{text-decoration:line-through;color:#847991}.notice{border:1px solid #76542b;background:#332617;border-radius:13px;padding:12px;color:#fbd38d;font-size:13px;margin:10px 0}.success{border-color:#245a49;background:#102d26;color:#9ff0ce}.tabs{position:fixed;bottom:0;left:0;right:0;background:#100d1cf2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:clamp(10px,5vw,34px);padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(18px);z-index:5}.tabs a{color:var(--muted);font-size:11px;text-decoration:none;text-align:center}.tabs b{display:block;font-size:18px;font-weight:500}.tabs a.active{color:var(--pink)}.error{color:#fda4af;font-size:13px;margin-top:10px}.footer{text-align:center;color:#746a83;font-size:11px;margin:24px 0}.hidden{display:none!important}
+@media(min-width:620px){.wrap{padding-top:28px}.grid{grid-template-columns:1fr 1fr}.hero{padding:32px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">TRI<span>AGEN</span></div><div class="pill">✦ AI EVENT INTELLIGENCE</div></header>
+<section class="hero" id="home"><div class="eyebrow">Imagine • Organise • Execute</div><h1>Every event,<br><span class="gradient">brilliantly planned.</span></h1><p>Three AI agents work together to build your schedule, split your budget and catch risks before event day.</p></section>
+<h2 id="create">Create your event plan</h2>
+<section class="card">
+<div class="field"><label>EVENT TYPE</label><select id="event"><option>College fest</option><option>Workshop</option><option>Birthday party</option><option>Conference</option><option>Wedding</option><option>Hackathon</option><option>Community event</option><option>Other</option></select></div>
+<div class="grid">
+<div class="field"><label>EVENT DATE</label><input id="date" type="date"></div>
+<div class="field"><label>GUESTS</label><input id="guests" type="number" min="1" value="200"></div>
+</div>
+<div class="grid">
+<div class="field"><label>TOTAL BUDGET (₹)</label><input id="budget" type="number" min="1" value="50000"></div>
+<div class="field"><label>CURRENCY</label><select id="currency"><option>INR</option><option>USD</option><option>EUR</option></select></div>
+</div>
+<div class="field"><label>VENUE / LOCATION</label><input id="location" placeholder="e.g. College auditorium"></div>
+<div class="field"><label>EXTRA DETAILS (OPTIONAL)</label><input id="details" placeholder="Theme, special needs, priorities..."></div>
+<button id="generate" onclick="generatePlan()">✦ Generate my event plan</button><div id="error" class="error"></div>
+<p class="muted" style="font-size:11px;margin-bottom:0">No API key? Demo mode still lets you explore the full workflow.</p>
+</section>
+<section class="result" id="results">
+<div class="row"><h2>Your planning workspace</h2><span class="pill" id="mode">DEMO</span></div>
+<div class="card"><div class="eyebrow">AGENT COLLABORATION</div><div id="agents"></div></div>
+<div class="card" id="schedule"><div class="row"><h2 style="margin:0">Event schedule</h2><span class="pill">RUN SHEET</span></div><div id="scheduleList"></div></div>
+<div class="card" id="budgetCard"><div class="row"><h2 style="margin:0">Budget split</h2><span class="pill">ALLOCATION</span></div><p class="muted" id="budgetTotal"></p><div id="budgetList"></div></div>
+<div class="card" id="checkCard"><div class="row"><h2 style="margin:0">Smart checklist</h2><span class="pill" id="progress">0 DONE</span></div><div id="checkList"></div></div>
+<div class="card"><h2 style="margin:0 0 10px">Risk & review report</h2><div id="riskList"></div></div>
+<div class="notice success" id="note"></div>
+<button onclick="window.print()">⇩ Save / print event plan</button>
+</section>
+<div class="footer">TRIAGEN · AI Event Planning Intelligence · Verify quotes and bookings before payment.</div>
+</div>
+<nav class="tabs"><a class="active" href="#home"><b>⌂</b>Home</a><a href="#create"><b>＋</b>Create</a><a href="#schedule"><b>◷</b>Schedule</a><a href="#budgetCard"><b>₹</b>Budget</a><a href="#checkCard"><b>✓</b>Tasks</a></nav>
+<script>
+const $=id=>document.getElementById(id);
+let currentPlan=null;
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(n){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(Number(n)||0);}
+async function generatePlan(){
+ const btn=$('generate');$('error').textContent='';
+ const data={event_type:$('event').value,event_date:$('date').value||'Date to be confirmed',guests:$('guests').value,budget:$('budget').value,currency:$('currency').value,location:$('location').value||'Venue to be confirmed',details:$('details').value};
+ if(!data.guests||Number(data.guests)<1||!data.budget||Number(data.budget)<1){$('error').textContent='Enter a valid guest count and budget.';return;}
+ btn.disabled=true;btn.textContent='✦ Agents are collaborating…';
+ try{
+  const total=Number(data.budget), guests=Number(data.guests);
+  const cats=[['Venue & setup',25],['Food & refreshments',35],['Audio / visual',12],['Decor & branding',10],['Activities & logistics',10],['Contingency',8]];
+  const issues=[];if(total/guests<250)issues.push('Low per-person budget: validate food, venue and transport assumptions.');if(data.location==='Venue to be confirmed')issues.push('Venue is not confirmed. Verify capacity, accessibility and emergency exits.');
+  if(!issues.length)issues.push('No major issue detected from the supplied fields. Confirm vendor quotes and safety arrangements.');
+  const p={mode:'Browser demo',agents:[{name:'Mastermind',role:'Strategist',status:'Plan created',output:'Break the event into venue, hospitality, programme, technical, safety and communication workstreams.'},{name:'Workhorse',role:'Executor',status:'Draft prepared',output:'Prepared a sample run sheet, budget split and checklist.'},{name:"Devil's Advocate",role:'Risk reviewer',status:'Review completed',output:'Audited budget, venue and event readiness; review the risk report below.'}],
+  schedule:[['09:00','Team arrival and venue setup','Organising team'],['09:45','Guest registration and welcome','Registration team'],['10:00','Opening and introductions','Host'],['10:20','Main programme','Programme team'],['12:00','Break and refreshments','Hospitality team'],['13:00','Activities / sessions','Activity leads'],['15:30','Closing and feedback','Host']].map(x=>({time:x[0],task:x[1],owner:x[2]})),
+  budget:cats.map(x=>({category:x[0],share:x[1],amount:total*x[1]/100})),
+  checklist:[['Confirm venue booking and capacity','Before event'],['Confirm food quantity and dietary needs','3–5 days before'],['Assign owners to programme segments','3 days before'],['Test microphone and projector','1 day before'],['Prepare registration list and signage','1 day before'],['Keep first-aid kit and emergency contacts ready','Before doors open'],['Track actual spending','During event'],['Collect feedback and settle payments','After event']].map(x=>({task:x[0],when:x[1]})),
+  risks:issues,note:'Browser demo uses sample planning rules. Connect the Flask backend and an API key for real AI agent responses.'};
+  currentPlan=p;render(p,data);$('results').style.display='block';$('results').scrollIntoView({behavior:'smooth'});
+ }catch(e){$('error').textContent=e.message+'';}
+ finally{btn.disabled=false;btn.textContent='✦ Generate my event plan';}
+}
+function render(p,d){
+ $('mode').textContent=(p.mode||'PLAN').toUpperCase();
+ $('agents').innerHTML=(p.agents||[]).map((a,i)=>`<div class="item agent"><div class="orb">${['🧠','⚙️','🛡️'][i]||'✦'}</div><div><h3>${esc(a.name)} <span class="muted">· ${esc(a.role)}</span></h3><span class="tag">${esc(a.status)}</span><p>${esc(a.output)}</p></div></div>`).join('');
+ $('scheduleList').innerHTML=(p.schedule||[]).map(x=>`<div class="item row"><strong>${esc(x.time||'')}</strong><div style="flex:1"><strong>${esc(x.task||'')}</strong><small>${esc(x.owner||'Owner to assign')}</small></div></div>`).join('')||'<p class="muted">Schedule not returned.</p>';
+ const total=Number(d.budget);$('budgetTotal').textContent=`Planned budget: ${d.currency} ${money(total)} · ${d.guests} guests`;
+ $('budgetList').innerHTML=(p.budget||[]).map(x=>{let amount=Number(x.amount)||0,share=Number(x.share)||Math.round(amount/total*100);return `<div class="item"><div class="row"><strong>${esc(x.category||'Budget item')}</strong><strong>${d.currency} ${money(amount)}</strong></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,share))}%"></i></div><small>${share}% allocation</small></div>`}).join('');
+ $('checkList').innerHTML=(p.checklist||[]).map((x,i)=>`<label class="check"><input type="checkbox" onchange="updateProgress()"><span>${esc(x.task||x)}<small>${esc(x.when||x.owner||'')}</small></span></label>`).join('');
+ $('riskList').innerHTML=(p.risks||[]).map(x=>`<div class="notice">${esc(x)}</div>`).join('')||'<div class="notice success">No review notes returned.</div>';
+ $('note').textContent=p.note||'Review the plan and confirm all real-world arrangements.';
+ updateProgress();
+}
+function updateProgress(){let checks=[...document.querySelectorAll('#checkList input')],done=checks.filter(x=>x.checked).length;$('progress').textContent=`${done}/${checks.length} DONE`;checks.forEach(x=>x.parentElement.classList.toggle('done',x.checked));}
+const today=new Date();$('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+</script>
+</body></html>
